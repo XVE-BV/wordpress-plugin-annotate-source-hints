@@ -1,0 +1,31 @@
+{
+    "name": "xve-bv/annotate-source-hints",
+    "description": "WordPress plugin: tags each block with the file or database record it comes from, for annotate (visual feedback for Claude Code). Local environment only.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "keywords": [
+        "wordpress",
+        "wordpress-plugin",
+        "block-theme",
+        "claude-code",
+        "annotate"
+    ],
+    "homepage": "https://github.com/XVE-BV/wordpress-plugin-annotate-source-hints",
+    "authors": [
+        {
+            "name": "XVE",
+            "homepage": "https://github.com/XVE-BV"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/XVE-BV/wordpress-plugin-annotate-source-hints/issues",
+        "source": "https://github.com/XVE-BV/wordpress-plugin-annotate-source-hints"
+    },
+    "require": {
+        "php": ">=7.4",
+        "composer/installers": "^1.0 || ^2.0"
+    },
+    "extra": {
+        "installer-name": "annotate-source-hints"
+    }
+}

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    name: PHP ${{ matrix.php }} syntax
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        # Requires PHP 7.4 (plugin header and composer.json) up to the current release.
+        php: ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4"]
+    container: php:${{ matrix.php }}-cli
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: php -l annotate-source-hints.php
+
+  composer:
+    name: composer.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    container: composer:2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: composer validate --strict --no-check-lock
