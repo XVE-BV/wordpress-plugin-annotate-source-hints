@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  syntax:
+  php:
     name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -18,13 +18,15 @@ jobs:
       matrix:
         # Requires PHP 7.4 (plugin header and composer.json) up to the current release.
         php: ["7.4", "8.0", "8.1", "8.2", "8.3", "8.4"]
-    container: php:${{ matrix.php }}-cli
     steps:
-      # Without git, checkout downloads an archive, which leaves out tests/ (export-ignore).
-      - run: apt-get update -qq && apt-get install -y -qq git > /dev/null
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - uses: shivammathur/setup-php@4424c9aab975b57bd706ee5a39c6b4334d6e4f60 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: none
       - run: php -l annotate-source-hints.php
       - name: Paths for each WordPress layout
         run: php tests/paths-test.php
