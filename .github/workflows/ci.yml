@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   syntax:
-    name: PHP ${{ matrix.php }} syntax
+    name: PHP ${{ matrix.php }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     strategy:
@@ -24,6 +24,8 @@ jobs:
         with:
           persist-credentials: false
       - run: php -l annotate-source-hints.php
+      - name: Paths for each WordPress layout
+        run: php tests/paths-test.php
 
   composer:
     name: composer.json
