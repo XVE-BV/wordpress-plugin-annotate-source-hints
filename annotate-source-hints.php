@@ -3,7 +3,7 @@
  * Plugin Name:       Annotate Source Hints
  * Plugin URI:        https://github.com/XVE-BV/wordpress-plugin-annotate-source-hints
  * Description:       Tags each block with the file or database record it comes from, so annotate (visual feedback for Claude Code) points Claude at the right place to edit. Local environment only, and only in the annotate browser window.
- * Version:           0.1.0
+ * Version:           1.0.0
  * Requires at least: 6.2
  * Requires PHP:      7.4
  * Author:            XVE
@@ -23,7 +23,7 @@ defined( 'ABSPATH' ) || exit;
 // top-level functions when it compiles the file, before an early return
 // could skip them, and a second copy would then be a fatal redeclaration.
 if ( ! defined( 'ANNOTATE_SOURCE_HINTS_VERSION' ) ) {
-	define( 'ANNOTATE_SOURCE_HINTS_VERSION', '0.1.0' );
+	define( 'ANNOTATE_SOURCE_HINTS_VERSION', '1.0.0' );
 
 	/**
 	 * Whether to add hints to this request: a local environment, and the cookie
